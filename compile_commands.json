@@ -1,0 +1,6 @@
+[
+{
+  "directory": "/data/data/com.termux/files/home/projeler/okul/okul_projesi",
+  "arguments": ["/data/data/com.termux/files/usr/bin/clang", "-c", "-Qunused-arguments", "-g", "-Wall", "-Wextra", "-O0", "-fsanitize=address", "-fsanitize=undefined", "-o", "build/.objs/okul_projesi/linux/arm64/debug/src/main.c.o", "src/main.c"],
+  "file": "src/main.c"
+}]
