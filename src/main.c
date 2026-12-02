@@ -92,6 +92,8 @@ int main(void) {
     else {
 
       puts("EQUALITYCHECK PASSED");
+
+      // BURADAN DEVAM EDILECEK
     }
 
   } while (1);
