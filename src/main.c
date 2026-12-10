@@ -1,22 +1,39 @@
 #include <stdio.h>
 
 int main(void) {
-  long long studentNumber, studentNumberPersistent;
-  long long firstDigitFromTheLeft, departmentNumber;
-  int count, sumOfSevenDigits;
+  long long studentNumber, tempNumber;
+  long long firstDigitFromTheLeft, departmentNumber, lastTwoDigits;
+  int digitCount, sumOfSevenDigits;
   do {
 
     puts("Please enter a valid student number.(-1 to exit)");
-    int scanResult = scanf("%lld", &studentNumber);
-    if (scanResult == EOF)
-      return 0;
-    if (scanResult != 1) {
-      int ch;
-      while ((ch = getchar()) != '\n' && ch != EOF) {
+    int inputChar;
+    int isNegative = 0;
+    int isInvalid = 0;
+    int charCount = 0;
+    studentNumber = 0;
+
+    while ((inputChar = getchar()) != '\n' && inputChar != EOF) {
+      if (charCount == 0 && inputChar == '-') {
+        isNegative = 1;
+      } else if (inputChar >= '0' && inputChar <= '9') {
+        studentNumber = studentNumber * 10 + (inputChar - '0');
+      } else {
+        isInvalid = 1;
       }
+      charCount++;
+    }
+
+    if (inputChar == EOF && charCount == 0)
+      return 0;
+
+    if (isInvalid || charCount == 0 || (isNegative && charCount == 1)) {
       puts("Invalid input.");
       continue;
     }
+
+    if (isNegative)
+      studentNumber = -studentNumber;
     if (studentNumber == -1)
       return 0;
     if (studentNumber < 0) {
@@ -24,18 +41,17 @@ int main(void) {
       continue;
     }
 
-    studentNumberPersistent = studentNumber;
-
     // DIGIT CHECK
-    count = 0;
+    digitCount = 0;
     firstDigitFromTheLeft = 0;
-    while (studentNumber != 0) {
-      firstDigitFromTheLeft = studentNumber % 10;
-      studentNumber /= 10;
-      count++;
+    tempNumber = studentNumber;
+    while (tempNumber != 0) {
+      firstDigitFromTheLeft = tempNumber % 10;
+      tempNumber /= 10;
+      digitCount++;
     }
 
-    if (count != 9) {
+    if (digitCount != 9) {
       puts("incorrect digit count");
       puts("Invalid student number.");
       continue;
@@ -48,7 +64,6 @@ int main(void) {
     }
     // leftmost third number check
     //
-    studentNumber = studentNumberPersistent;
     if ((studentNumber / 1000000 % 10) != 0) {
       puts("Invalid student number.");
       puts("third number issue");
@@ -57,10 +72,10 @@ int main(void) {
 
     // department number check
     //
-    studentNumber = studentNumberPersistent;
-    studentNumber /= 1000; // remove the last three digits
-    studentNumber %= 1000; // get the last three digits
-    departmentNumber = studentNumber;
+    tempNumber = studentNumber;
+    tempNumber /= 1000; // remove the last three digits
+    tempNumber %= 1000; // get the last three digits
+    departmentNumber = tempNumber;
 
     if (!((departmentNumber > 400) && (departmentNumber < 410))) {
       puts("INCORRECT DEPARTMENT");
@@ -69,21 +84,21 @@ int main(void) {
 
     // sum of the seven digits check
     sumOfSevenDigits = 0;
-    studentNumber = studentNumberPersistent / 100;
+    tempNumber = studentNumber / 100;
     int lastDigit;
     for (int i = 1; i <= 7; i++) {
-      lastDigit = studentNumber % 10;
-      studentNumber /= 10;
+      lastDigit = tempNumber % 10;
+      tempNumber /= 10;
 
       sumOfSevenDigits += lastDigit;
     }
     printf("Sum of the seven digits %d\n", sumOfSevenDigits);
 
     // last two digits check
-    studentNumber = studentNumberPersistent % 100;
-    printf("last two digits %lld\n", studentNumber);
+    lastTwoDigits = studentNumber % 100;
+    printf("last two digits %lld\n", lastTwoDigits);
 
-    if (studentNumber != sumOfSevenDigits) {
+    if (lastTwoDigits != sumOfSevenDigits) {
       puts("EQUALITYCHECK FAILED");
 
       continue;
