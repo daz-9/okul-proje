@@ -17,35 +17,16 @@ int main(void) {
   do {
 
     printf("Enter a Student Number (-1 to exit!): ");
+    studentNumber = -2;
+    scanf("%lld", &studentNumber);
+    //flush leftover input
     int inputChar;
-    int isNegative = 0;
-    int isInvalid = 0;
-    int charCount = 0;
-    studentNumber = 0;
-
-    while ((inputChar = getchar()) != '\n' &&
-           inputChar !=
-               EOF) { // Emptying the buffer in case something went wrong
-      if (charCount == 0 && inputChar == '-') {
-        isNegative = 1;
-      } else if (inputChar >= '0' && inputChar <= '9') {
-        studentNumber = studentNumber * 10 + (inputChar - '0');
-      } else {
-        isInvalid = 1;
-      }
-      charCount++;
+    while ((inputChar = getchar()) != '\n' && inputChar != EOF) {
     }
 
-    if (inputChar == EOF && charCount == 0)
+    if (inputChar == EOF && studentNumber == -2)
       return 0;
 
-    if (isInvalid || charCount == 0 || (isNegative && charCount == 1)) {
-      printf("Invalid Student Number! ");
-      continue;
-    }
-
-    if (isNegative)
-      studentNumber = -studentNumber;
     if (studentNumber == -1)
       continue;
     if (studentNumber < 0) {
