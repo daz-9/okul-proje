@@ -1,6 +1,6 @@
 // Group Members:
-//<StudentNo> - <Full Name>
-//<StudentNo> - <Full Name>
+// 260401075 - Kazim Ozkaya
+// numaran - adin
 
 #include <stdio.h>
 #include <stdlib.h>
