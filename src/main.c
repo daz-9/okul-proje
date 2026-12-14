@@ -23,7 +23,9 @@ int main(void) {
     int charCount = 0;
     studentNumber = 0;
 
-    while ((inputChar = getchar()) != '\n' && inputChar != EOF) {
+    while ((inputChar = getchar()) != '\n' &&
+           inputChar !=
+               EOF) { // Emptying the buffer in case something went wrong
       if (charCount == 0 && inputChar == '-') {
         isNegative = 1;
       } else if (inputChar >= '0' && inputChar <= '9') {
@@ -217,7 +219,9 @@ void certificateSpecifier(void) {
              attempts);
       // flush leftover input before retrying
       int inputChar;
-      while ((inputChar = getchar()) != '\n' && inputChar != EOF) {
+      while ((inputChar = getchar()) != '\n' &&
+             inputChar !=
+                 EOF) { // Emptying the buffer in case letters were put in
       }
       gpa = -1.0;
       scanf("%lf", &gpa);
